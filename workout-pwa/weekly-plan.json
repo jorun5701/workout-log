@@ -1,0 +1,171 @@
+{
+  "format": "workout-plan",
+  "version": 1,
+  "days": [
+    {
+      "day": "mon",
+      "title": "등 A + 견갑골 교정",
+      "exercises": [
+        {
+          "name": "오픈북 · 좌우 10회 × 1세트",
+          "optional": false
+        },
+        {
+          "name": "캣카우 · 10회 × 1세트",
+          "optional": false
+        },
+        {
+          "name": "편측 전거근 펀치 · 좌우 12회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "월 슬라이드 · 10회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "네발기기 견갑골 푸쉬업 · 10회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "원암 덤벨 로우 · 좌우 10–12회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "밴드 랫풀다운 · 12–15회 × 2세트",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "day": "tue",
+      "title": "유산소",
+      "exercises": [
+        {
+          "name": "빠르게 걷기 또는 가벼운 조깅 · 30–40분",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "day": "wed",
+      "title": "가슴 + 견갑골 교정",
+      "exercises": [
+        {
+          "name": "오픈북 · 좌우 10회 × 1세트",
+          "optional": false
+        },
+        {
+          "name": "캣카우 · 10회 × 1세트",
+          "optional": false
+        },
+        {
+          "name": "편측 전거근 펀치 · 좌우 12회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "월 슬라이드 · 10회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "네발기기 견갑골 푸쉬업 · 10회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "인클라인 푸쉬업 · 8회 × 2세트",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "day": "thu",
+      "title": "하체",
+      "exercises": [
+        {
+          "name": "고블릿 스쿼트 · 10–12회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "덤벨 RDL · 10–12회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "불가리안 스플릿 스쿼트 · 좌우 8회 × 1세트 (초기 맨몸)",
+          "optional": false
+        },
+        {
+          "name": "밴드 레그컬 · 12–15회 × 1세트",
+          "optional": true
+        },
+        {
+          "name": "카프레이즈 · 15–20회 × 2세트",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "day": "fri",
+      "title": "등 B + 가슴 + 견갑골 교정",
+      "exercises": [
+        {
+          "name": "오픈북 · 좌우 10회 × 1세트",
+          "optional": false
+        },
+        {
+          "name": "캣카우 · 10회 × 1세트",
+          "optional": false
+        },
+        {
+          "name": "편측 전거근 펀치 · 좌우 12회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "월 슬라이드 · 10회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "네발기기 견갑골 푸쉬업 · 10회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "인클라인 푸쉬업 · 8회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "밴드 보조 풀업 또는 랫풀다운 · 2세트",
+          "optional": false
+        },
+        {
+          "name": "원암 덤벨 로우 · 좌우 10–12회 × 2세트",
+          "optional": false
+        },
+        {
+          "name": "밴드 페이스풀 · 15회 × 1세트",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "day": "sat",
+      "title": "유산소 + 가동성",
+      "exercises": [
+        {
+          "name": "빠르게 걷기 · 20–30분 (하체 회복 상태에 따라 휴식)",
+          "optional": true
+        },
+        {
+          "name": "오픈북 · 좌우 10회 × 1세트",
+          "optional": false
+        },
+        {
+          "name": "캣카우 · 10회 × 1세트",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "day": "sun",
+      "title": "완전 휴식",
+      "exercises": []
+    }
+  ]
+}
