@@ -128,7 +128,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.reload()
     p.wait_for_selector('progress')
     assert raw()==before and not errors, errors
-    fresh=browser.new_context(viewport={'width':320,'height':640})
+    fresh=browser.new_context(viewport={'width':320,'height':640}, is_mobile=True, has_touch=True)
     f=fresh.new_page()
     f.goto(url)
     f.wait_for_selector('progress')
@@ -142,7 +142,18 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     f.get_by_text('추가',exact=True).click()
     f.wait_for_function("weekAt(today())[0].exercises.at(-1).name==='테스트 선택 운동'")
     assert f.evaluate('weekAt(today())[0].exercises.at(-1).optional')
-    f.get_by_text('삭제',exact=True).last.click()
+    target=f.get_by_text('삭제',exact=True).last
+    target.scroll_into_view_if_needed()
+    button=target.bounding_box()
+    assert button
+    saved=f.evaluate("localStorage.getItem('workout-v3')")
+    f.touchscreen.tap(button['x']-6, button['y']+button['height']/2)
+    f.wait_for_timeout(400)  # Allow the touch-generated click and async storage write.
+    assert f.evaluate("localStorage.getItem('workout-v3')")==saved, '빈 공간 터치로 계획 변경'
+    f.locator('span').filter(has_text='테스트 선택 운동').tap()
+    f.wait_for_timeout(400)  # Allow the touch-generated click and async storage write.
+    assert f.evaluate("localStorage.getItem('workout-v3')")==saved, '운동 이름 터치로 계획 변경'
+    target.tap()
     f.wait_for_function("weekAt(today())[0].exercises.at(-1).name!=='테스트 선택 운동'")
     browser.close()
     server.shutdown()
