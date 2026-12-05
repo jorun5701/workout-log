@@ -1,4 +1,4 @@
-const CACHE = "workout-log:" + self.registration.scope + ":v0.3.0";
+const CACHE = "workout-log:" + self.registration.scope + ":v0.3.1";
 const assets = [
   "./",
   "./index.html",

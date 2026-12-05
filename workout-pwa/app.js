@@ -129,12 +129,22 @@ function planView() {
   const day = weekAt(today())[editDay];
   return `<p>변경한 계획은 오늘부터 적용됩니다. 이미 기록한 날짜는 당시 목록을 유지합니다.</p>
     <div class="grid">${names.map((n, i) => `<button class="${editDay === i ? "active" : ""}" onclick="editDay=${i};render()">${n}</button>`).join("")}</div>
-    <section><h2>${names[editDay]}요일 · ${esc(day.title)}</h2>${day.exercises.map((x, i) => `<label><span style="flex:1">${label(x)}</span><button onclick="editItem(${i})">삭제</button></label>`).join("")}
+    <section><h2>${names[editDay]}요일 · ${esc(day.title)}</h2>${day.exercises.map((x, i) => `<div class="plan-item"><span style="flex:1">${label(x)}</span><button onclick="editItem(${i})">삭제</button></div>`).join("")}
     <form onsubmit="event.preventDefault();editItem()"><div class="row"><input id="newItem" type="text" required placeholder="운동 이름"><button>추가</button></div><label><input type="checkbox" id="optional">선택 운동</label></form></section>
     <section><h2>주간 계획 가져오기</h2><textarea id="json" aria-label="운동 계획 JSON" placeholder="상담에서 받은 계획 JSON을 붙여 넣으세요"></textarea>
     <div class="actions"><button onclick="previewText()">미리보기</button><button onclick="$('importFile').click()">JSON 파일 열기</button><button onclick="stage(preset)">v0.3 주간안 보기</button></div>
     <input hidden id="importFile" type="file" accept=".json,application/json" onchange="readFile(this,false)"></section>`;
 }
+// Mobile browsers can redirect a near-miss tap to the nearest button.
+$('main').addEventListener('touchend', event => {
+  const row = event.target.closest('.plan-item');
+  if (!row || !event.cancelable) return;
+  const button = row.querySelector('button');
+  const {clientX, clientY} = event.changedTouches[0];
+  if (!button.contains(document.elementFromPoint(clientX, clientY))) {
+    event.preventDefault();
+  }
+}, {passive: false});
 function editItem(i) {
   const days = structuredClone(weekAt(today()));
   const a = days[editDay].exercises;
